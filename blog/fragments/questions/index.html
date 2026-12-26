@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Questions — Nihal Jain</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&display=swap"><script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script><link rel="stylesheet" href="/_astro/Base.BEe8HOPx.css"><link rel="stylesheet" href="/_astro/_..BnWWSZja.css"></head><body><div id="top" class="sentinel" aria-hidden="true"></div><header class="masthead"><div class="inner"><div class="bar"><a class="wordmark" href="/">Nihal Jain</a><nav id="site-nav"><a href="/research">Research</a><a href="/blog" aria-current="page">Blog</a></nav><div class="tools"><button class="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"></path></svg></button><button class="hamburger" type="button" hidden aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1.5 4h13M1.5 8h13M1.5 12h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"></path></svg></button></div></div></div></header><script>
+  document.querySelector('.theme').addEventListener('click', function () {
+    var root = document.documentElement;
+    var current =
+      root.dataset.theme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Phone menu. State lives in the masthead's data-menu attribute, which the
+  // stylesheet only reads below the phone breakpoint.
+  (function () {
+    var head = document.querySelector('.masthead');
+    var burger = head.querySelector('.hamburger');
+    burger.hidden = false;
+    head.dataset.menu = 'closed';
+
+    function set(open) {
+      head.dataset.menu = open ? 'open' : 'closed';
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    burger.addEventListener('click', function () {
+      set(head.dataset.menu !== 'open');
+    });
+    // Close on an outside click or Escape.
+    document.addEventListener('click', function (e) {
+      if (head.dataset.menu === 'open' && !head.contains(e.target)) set(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') set(false);
+    });
+  })();
+</script><div class="shell"><main class="entry"><h1>Questions</h1><p class="meta"><time datetime="2026-12-26T00:00:00.000Z">December 26, 2026</time></p><p>I LOVE asking questions. They keep coming to me, and I’m also self-aware that it can be a nuisance to others who are not interested in my questions.</p>
+<p>I could be staring at a wall and this is how it’d go:</p>
+<blockquote>
+<p>Why are there cracks on the wall? Why at some places and not others? Why do they branch like a graph? Can we predict the cracks ahead of time? Likely a very high-dimensional and stochastic problem. Could simulate or brute-force. Eh… not interesting.</p>
+<p>[Observes the wall is white]</p>
+<p>Why are walls colored? Can we have a wall without colors? Hmm… a glass wall? Maybe toughened glass. Why are strong things typically opaque? Why do we not do glass walls? The privacy thing maybe. Why do I want privacy? Hmm… maybe shame. Why did evolution install shame into the system? Such a weird thing. Do other organisms experience shame? What would it be like without shame? Hmm… sounds cool.</p>
+<p>Maybe someone’s said something about this. Let me go to the internet… NO!! NOT AGAIN!! I should get back to work…</p>
+</blockquote>
+<p>This… is my brain… pretty much all the time. I contain it as much as I can, but it’s fun!</p>
+<p>I found <a href="https://kiriakakis.net/comics/mused/a-day-at-the-park">this comic</a> (through <a href="https://kunalmarwaha.com/about">Kunal’s</a> page) and it highlights the value of questions in a very warm and educational way.</p>
+<p>I also believe questions are an effective tool for organizing energy and information into stable states<sup class="ref">1</sup><span class="sidenote" role="note"><span class="ref">1</span> This likely needs some explaining, maybe for later.</span>. So, I’m glad I enjoy them.</p>
+</main><script>
+    /* On phones there is no margin, so each note is hidden and its reference
+       number becomes a toggle button. Above the breakpoint the numbers are
+       plain superscripts again. The width is watched, since a rotated phone
+       can cross the breakpoint. */
+    (function () {
+      var main = document.querySelector('main');
+      if (!main) return;
+      var notes = main.querySelectorAll('.sidenote');
+      if (!notes.length) return;
+
+      var mq = matchMedia('(max-width: 640px)');
+      var pairs = [];
+      notes.forEach(function (note, i) {
+        var ref = note.previousElementSibling;
+        if (!ref || !ref.classList.contains('ref')) return;
+        if (!note.id) note.id = 'sidenote-' + (i + 1);
+        pairs.push({ ref: ref, note: note });
+      });
+      if (!pairs.length) return;
+
+      function open(p, on) {
+        p.note.classList.toggle('open', on);
+        p.ref.setAttribute('aria-expanded', on ? 'true' : 'false');
+      }
+
+      pairs.forEach(function (p) {
+        function toggle() {
+          if (mq.matches) open(p, !p.note.classList.contains('open'));
+        }
+        p.ref.addEventListener('click', toggle);
+        // A span with role="button" needs its own keyboard handling.
+        p.ref.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+      });
+
+      function sync() {
+        if (mq.matches) main.setAttribute('data-notes', 'collapsible');
+        else main.removeAttribute('data-notes');
+        pairs.forEach(function (p) {
+          if (mq.matches) {
+            p.ref.setAttribute('role', 'button');
+            p.ref.setAttribute('tabindex', '0');
+            p.ref.setAttribute('aria-controls', p.note.id);
+            p.ref.setAttribute('aria-expanded', p.note.classList.contains('open') ? 'true' : 'false');
+          } else {
+            p.ref.removeAttribute('role');
+            p.ref.removeAttribute('tabindex');
+            p.ref.removeAttribute('aria-controls');
+            p.ref.removeAttribute('aria-expanded');
+          }
+        });
+      }
+      sync();
+      mq.addEventListener('change', sync);
+    })();
+  </script></div><button class="to-top" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 13.5V3M3 7.5 8 2.5l5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"></path></svg></button><script>
+  // Show the button once the top marker is 400px out of view.
+  (function () {
+    var btn = document.querySelector('.to-top');
+    var top = document.getElementById('top');
+    if (!btn || !top || !('IntersectionObserver' in window)) return;
+    btn.hidden = false;
+
+    new IntersectionObserver(
+      function (entries) {
+        btn.classList.toggle('show', !entries[0].isIntersecting);
+      },
+      { rootMargin: '400px 0px 0px 0px' }
+    ).observe(top);
+
+    // A scripted scroll ignores CSS scroll-behavior, so check the
+    // reduced-motion preference here.
+    btn.addEventListener('click', function () {
+      window.scrollTo({
+        top: 0,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    });
+  })();
+</script></body></html>
